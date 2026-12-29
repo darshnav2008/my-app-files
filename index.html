@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#1b1a18" />
+  <title>VaultApps</title>
+  <link rel="stylesheet" href="css/styles.css" />
+  <script src="js/config.js"></script>
+</head>
+<body>
+  <div class="container">
+    <header class="site-header">
+      <h1 class="site-title"><a href="index.html" id="brandName">VaultApps</a></h1>
+      <span class="header-status">Online</span>
+    </header>
+
+    <div class="search-row" role="search">
+      <input
+        class="search-input"
+        id="searchInput"
+        type="search"
+        autocomplete="off"
+        spellcheck="false"
+        placeholder="search apps..."
+        aria-label="Search apps"
+      />
+      <button class="dl-btn dl-btn-secondary" id="searchClear" type="button" style="display:none">X</button>
+    </div>
+    <div class="search-hint" id="searchSuggestion" aria-live="polite"></div>
+
+    <div class="filter-bar">
+      <div class="filter-links" id="platformTabs">
+        <button class="filter-link active" data-platform="all" type="button">all</button>
+        <button class="filter-link" data-platform="android" type="button">android</button>
+        <button class="filter-link" data-platform="macos" type="button">macos</button>
+        <button class="filter-link" data-platform="windows" type="button">windows</button>
+      </div>
+      <span class="count-label" id="resultsCount"></span>
+    </div>
+
+    <main class="app-list" id="appsList" aria-live="polite">
+      <div class="empty-box">loading...</div>
+    </main>
+
+    <footer class="site-footer">
+      <span id="footerBrand">VaultApps</span>
+      <a class="owner-link" href="admin.html" title="Owner">Manage</a>
+    </footer>
+  </div>
+
+  <div class="toast-container" id="toastContainer" aria-live="polite"></div>
+
+  <script>
+    if (window.STORE_CONFIG && window.STORE_CONFIG.supabaseUrl && window.STORE_CONFIG.supabaseAnonKey) {
+      document.write('<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"><\/script>');
+    }
+  </script>
+  <script src="js/icons.js"></script>
+  <script src="js/fuzzy.js"></script>
+  <script src="js/data.js"></script>
+  <script src="js/store.js"></script>
+</body>
+</html>
